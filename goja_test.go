@@ -35,7 +35,7 @@ func TestGoja_AddFunction(t *testing.T) {
 		return "test", nil
 	}
 	vm := goja.New()
-	vm.Set("f", f)
+	a.NoError(vm.Set("f", f))
 	resp, err := vm.RunString(fmt.Sprintf("(function() { %s })();", SCRIPT))
 	a.NoError(err)
 	a.Equal(resp.Export(), map[string]interface{}{"test": "test"})
@@ -47,7 +47,7 @@ func TestGoja_AddFunction(t *testing.T) {
 		return "test", errors.New("TEST")
 	}
 	vm = goja.New()
-	vm.Set("f", f2)
+	a.NoError(vm.Set("f", f2))
 	resp, err = vm.RunString(fmt.Sprintf("(function() { %s })();", SCRIPT))
 	a.NoError(err)
 	a.Equal(resp.Export(), map[string]interface{}{})
@@ -90,6 +90,7 @@ func TestScript_WithLogging(t *testing.T) {
 	arg := map[string]interface{}{"key": 3}
 
 	result, err := scripts.NewEngine().Execute(script, arg, scripts.WithLogger(scripts.NewStdoutJsonLogger()))
+	a.NoError(err)
 	a.Equal(int64(5), result)
 }
 
