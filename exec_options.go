@@ -51,19 +51,19 @@ func (c *execOptions) set(vm *goja.Runtime) {
 	if c.fieldNameMapper != nil {
 		vm.SetFieldNameMapper(c.fieldNameMapper)
 	}
-	vm.Set("arg", c.arg)
+	_ = vm.Set("arg", c.arg)
 	console := newConsoleLog(c.logger)
-	vm.Set("console", console)
+	_ = vm.Set("console", console)
 	for name, data := range c.data {
-		vm.Set(name, data)
+		_ = vm.Set(name, data)
 	}
 }
 
 func (c *execOptions) reset(vm *goja.Runtime) {
 	vm.SetFieldNameMapper(nil)
-	vm.Set("arg", goja.Undefined())
-	vm.Set("console", goja.Undefined())
+	_ = vm.Set("arg", goja.Undefined())
+	_ = vm.Set("console", goja.Undefined())
 	for name := range c.data {
-		vm.Set(name, goja.Undefined())
+		_ = vm.Set(name, goja.Undefined())
 	}
 }
