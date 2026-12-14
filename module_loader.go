@@ -62,7 +62,7 @@ func (m FsModuleLoader) SourceLoader() func(path string) ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("fs open: %w", err)
 		}
-		defer file.Close()
+		defer func() { _ = file.Close() }()
 
 		data, err := io.ReadAll(file)
 		if err != nil {
